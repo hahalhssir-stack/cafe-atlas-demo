@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مقهى الأطلس — Café Atlas | قائمة QR</title>
-<meta name="description" content="قائمة رقمية لمقهى ومطعم مغربي في الرباط: أطباق مغربية، قهوة، عصائر وحلويات. اطلب عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Archivo:wght@400;600;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<meta name="description" content="قائمة رقمية لمقهى ومطعم مغربي في الرباط: أطباق مغربية  قهوة  عصائر وحلويات. اطلب عبر واتساب.">
 <style>
   :root{
     --paper:#f3ecdc; --paper2:#ece1c9; --ink:#29241b; --muted:#6f6450;
@@ -108,47 +109,70 @@
   .chef .sig{font-size:1.15rem;color:var(--clay)}
   section:nth-of-type(even){margin-inline-start:14px}
   .dateline{margin-top:14px;font-size:.88rem;color:var(--muted);font-family:Georgia,serif}
+
+  body{font-family:Archivo,Arial,sans-serif}
+  html[dir="rtl"] body{font-family:Archivo,"Noto Naskh Arabic",Arial,sans-serif}
+  h1,h2,.dish h3{font-family:Amiri,Georgia,serif}
+  header{text-align:start;padding-top:34px}
+  .mast{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:start}
+  .heroimg{width:112%;max-width:none;height:300px;object-fit:cover;transform:rotate(1.2deg);border:6px solid #fffdf4;box-shadow:3px 4px 0 #d8c9a8}
+  .credit{font-size:.68rem;color:var(--muted);margin-top:8px;direction:ltr;text-align:left}
+  .photostrip{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:34px -8px 4px}
+  .photostrip figure:nth-child(1){transform:rotate(-1.4deg) translateY(10px)}
+  .photostrip figure:nth-child(2){transform:rotate(.8deg)}
+  .photostrip img{width:100%;height:190px;object-fit:cover;border:5px solid #fffdf4;box-shadow:2px 3px 0 #d8c9a8}
+  .photostrip figcaption{font-family:Caveat,cursive;font-size:1.25rem;color:var(--clay);margin-top:4px}
+  .hand{font-family:Caveat,"Segoe Print",cursive}
+  .price{font-family:Archivo,sans-serif;font-weight:800}
+  .addbtn{font-weight:600}
+  @media(max-width:560px){.mast{grid-template-columns:1fr}.heroimg{width:104%;height:240px;margin-inline-start:-2%}.photostrip img{height:150px}}
 </style>
 </head>
 <body>
 <div class="sheet">
 <header>
+ <div class="mast"><div>
   <div class="est" data-ar="الرباط — منذ 1998" data-fr="Rabat — depuis 1998">الرباط — منذ 1998</div>
   <h1>مقهى الأطلس</h1>
   <div class="latin">Café Atlas</div>
   <div class="rule"></div>
-  <p class="tagline" data-ar="طاجين على نار هادئة، أتاي بالنعناع، وخبز يخرج من الفرن كل صباح."
+  <p class="tagline" data-ar="طاجين على نار هادئة  أتاي بالنعناع  وخبز يخرج من الفرن كل صباح."
      data-fr="Tajines mijotés à feu doux, thé à la menthe, et pain du four chaque matin.">
-     طاجين على نار هادئة، أتاي بالنعناع، وخبز يخرج من الفرن كل صباح.</p>
+     طاجين على نار هادئة  أتاي بالنعناع  وخبز يخرج من الفرن كل صباح.</p>
   <div class="info">
-    <span data-ar="زنقة سوق الغزل، المدينة القديمة" data-fr="Rue Souk El Ghezel, médina">زنقة سوق الغزل، المدينة القديمة</span><br><span data-ar="كل نهار 7:30 – 23:00" data-fr="Tous les jours 7h30 – 23h00">كل نهار 7:30 – 23:00</span><span data-ar="الجمعة: كسكس حتى 15:00" data-fr="Vendredi : couscous jusqu'à 15h">الجمعة: كسكس حتى 15:00</span>
+    <span data-ar="زنقة سوق الغزل  المدينة القديمة" data-fr="Rue Souk El Ghezel, médina">زنقة سوق الغزل  المدينة القديمة</span><br><span data-ar="كل نهار 7:30 – 23:00" data-fr="Tous les jours 7h30 – 23h00">كل نهار 7:30 – 23:00</span><span data-ar="الجمعة: كسكس حتى 15:00" data-fr="Vendredi : couscous jusqu'à 15h">الجمعة: كسكس حتى 15:00</span>
   </div>
   <div class="dateline" id="dateline"></div>
+ </div><figure><img class="heroimg" src="photos/tajine.jpg" alt="طاجين لحم بالبرقوق"><figcaption class="credit">Photo Kimberly Vardeman CC BY 2.0 Wikimedia Commons</figcaption></figure></div>
   <svg class="squiggle" width="180" height="8" viewBox="0 0 180 8" fill="none" aria-hidden="true"><path d="M2 5 C 30 1, 55 8, 88 4 S 150 2, 178 5" stroke="#a24e2a" stroke-width="1.6" stroke-linecap="round"/></svg>
   <div class="today">
     <span class="lbl hand" data-ar="طبق اليوم —" data-fr="Plat du jour —">طبق اليوم —</span>
     <span class="dishname" data-ar="طنجية لحم بالليمون المصير" data-fr="Tanjia de bœuf au citron confit">طنجية لحم بالليمون المصير</span>
     <span class="price">70 <small data-ar="درهم" data-fr="DH">درهم</small></span>
-    <div class="note2" data-ar="طابت على الفحم من الصباح، الكمية محدودة. إلا سالات، ما كايناش الثانية."
-         data-fr="Cuite au charbon depuis ce matin, quantité limitée. Quand il n'y en a plus, il n'y en a plus.">طابت على الفحم من الصباح، الكمية محدودة. إلا سالات، ما كايناش الثانية.</div>
+    <div class="note2" data-ar="طابت على الفحم من الصباح  الكمية محدودة. إلا سالات  ما كايناش الثانية."
+         data-fr="Cuite au charbon depuis ce matin, quantité limitée. Quand il n'y en a plus, il n'y en a plus.">طابت على الفحم من الصباح  الكمية محدودة. إلا سالات  ما كايناش الثانية.</div>
   </div>
   <div class="langbar">
     <button id="btn-ar" class="active" onclick="setLang('ar')">الدارجة</button><span class="sep">/</span><button id="btn-fr" onclick="setLang('fr')">Français</button>
   </div>
 </header>
-  <nav class="cats" id="cats"></nav>
+  <div class="photostrip">
+ <figure><img src="photos/tea.jpg" alt="كاس أتاي مغربي"><figcaption data-ar="أتاي يتصب من الفوق" data-fr="thé versé de haut">أتاي يتصب من الفوق</figcaption><div class="credit">Aharoon12 CC BY-SA 3.0 Wikimedia</div></figure>
+ <figure><img src="photos/coffee.jpg" alt="كابتشينو"><figcaption data-ar="قهوة الصباح بكري" data-fr="café du matin tôt">قهوة الصباح بكري</figcaption><div class="credit">Vee Satayamas CC BY-SA 4.0 Wikimedia</div></figure>
+</div>
+<nav class="cats" id="cats"></nav>
   <main id="menu"></main>
 
   <div class="chef">
     <h3 data-ar="كلمة الشيف" data-fr="Le mot du chef">كلمة الشيف</h3>
-    <p data-ar="كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد، واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق، راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة، وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب."
+    <p data-ar="كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد  واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق  راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة  وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب."
        data-fr="Nous cuisinons chaque jour selon le marché : légumes du souk, viande du boucher du quartier. Si un plat est fini, il est fini — rien n'est stocké. Prix en dirhams, service inclus. Une allergie ? Mentionnez-la dans votre commande.">
-       كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد، واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق، راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة، وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب.</p>
-    <p class="sig hand" data-ar="— الحاج عمر، صاحب المقهى" data-fr="— Haj Omar, patron du café">— الحاج عمر، صاحب المقهى</p>
+       كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد  واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق  راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة  وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب.</p>
+    <p class="sig hand" data-ar="— الحاج عمر  صاحب المقهى" data-fr="— Haj Omar, patron du café">— الحاج عمر  صاحب المقهى</p>
   </div>
 
   <footer>
-    <div class="addr" data-ar="مقهى الأطلس، زنقة سوق الغزل، المدينة القديمة، الرباط" data-fr="Café Atlas, rue Souk El Ghezel, médina, Rabat">مقهى الأطلس، زنقة سوق الغزل، المدينة القديمة، الرباط</div>
+    <div class="addr" data-ar="مقهى الأطلس  زنقة سوق الغزل  المدينة القديمة  الرباط" data-fr="Café Atlas, rue Souk El Ghezel, médina, Rabat">مقهى الأطلس  زنقة سوق الغزل  المدينة القديمة  الرباط</div>
     <div data-ar="الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي" data-fr="Commandes sur WhatsApp — à emporter ou livraison dans le quartier">الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي</div>
     <span class="demo" data-ar="صفحة تجريبية للعرض" data-fr="Page de démonstration">صفحة تجريبية للعرض</span>
   </footer>
@@ -170,32 +194,32 @@ const WHATSAPP_NUMBER = "212600000000";
 
 const MENU = [
  {cat:{ar:"الأطباق المغربية",fr:"Plats marocains"}, items:[
-  {ar:"طاجين لحم بالبرقوق",fr:"Tajine de bœuf aux pruneaux",price:65,tag:{ar:"الأكثر طلبا",fr:"Le plus demandé"},
-   dar:"لحم طري مطهو على نار هادئة، برقوق معسل ولوز محمر",dfr:"Bœuf mijoté, pruneaux caramélisés et amandes grillées"},
-  {ar:"طاجين دجاج بالليمون والزيتون",fr:"Tajine de poulet citron-olives",price:55,
-   dar:"دجاج بلدي، ليمون مصير وزيتون أخضر",dfr:"Poulet fermier, citron confit et olives vertes"},
+  {ar:"طاجين لحم بالبرقوق",fr:"Tajine de bœuf aux pruneaux",price:64.5,tag:{ar:"الأكثر طلبا",fr:"Le plus demandé"},
+   dar:"لحم طري مطهو على نار هادئة  برقوق معسل ولوز محمر",dfr:"Bœuf mijoté, pruneaux caramélisés et amandes grillées"},
+  {ar:"طاجين دجاج بالليمون والزيتون",fr:"Tajine de poulet citron-olives",price:54,
+   dar:"دجاج بلدي  ليمون مصير وزيتون أخضر",dfr:"Poulet fermier, citron confit et olives vertes"},
   {ar:"كسكس سبع خضاري (الجمعة)",fr:"Couscous aux sept légumes (vendredi)",price:50,tag:{ar:"يوم الجمعة",fr:"Le vendredi"},
-   dar:"سميدة رقيقة، خضرة الموسم ومرق غني",dfr:"Semoule fine, légumes de saison et bouillon parfumé"},
+   dar:"سميدة رقيقة  خضرة الموسم ومرق غني",dfr:"Semoule fine, légumes de saison et bouillon parfumé"},
   {ar:"طنجية مراكشية",fr:"Tanjia marrakchia",price:70,
-   dar:"لحم مع ليمون مصير وثوم وكمون، مطهوة ببطء",dfr:"Viande au citron confit, ail et cumin, cuisson lente"},
+   dar:"لحم مع ليمون مصير وثوم وكمون  مطهوة ببطء",dfr:"Viande au citron confit, ail et cumin, cuisson lente"},
   {ar:"حريرة مغربية",fr:"Harira marocaine",price:20,
-   dar:"شوربة طماطم وعدس وحمص، مع تمر وشباكية",dfr:"Soupe tomate, lentilles et pois chiches, dattes et chebakia"},
+   dar:"شوربة طماطم وعدس وحمص  مع تمر وشباكية",dfr:"Soupe tomate, lentilles et pois chiches, dattes et chebakia"},
   {ar:"بريوات بالجبن",fr:"Briouates au fromage",price:30,
    dar:"ورقة مقرمشة محشوة بالجبن والأعشاب",dfr:"Feuille croustillante farcie au fromage et aux herbes"},
  ]},
  {cat:{ar:"الفطور",fr:"Petit-déjeuner"}, items:[
-  {ar:"فطور مغربي كامل",fr:"Petit-déjeuner marocain complet",price:45,tag:{ar:"قيمة ممتازة",fr:"Excellent rapport"},
-   dar:"مسمن، بغرير، بيض، جبن، عسل، زيت الزيتون وأتاي",dfr:"Msemen, baghrir, œufs, fromage, miel, huile d'olive et thé"},
+  {ar:"فطور مغربي كامل",fr:"Petit-déjeuner marocain complet",price:44.5,tag:{ar:"قيمة ممتازة",fr:"Excellent rapport"},
+   dar:"مسمن  بغرير  بيض  جبن  عسل  زيت الزيتون وأتاي",dfr:"Msemen, baghrir, œufs, fromage, miel, huile d'olive et thé"},
   {ar:"خليع بالبيض",fr:"Khlii aux œufs",price:40,
    dar:"خليع تقليدي مع بيض بلدي في مقلاة",dfr:"Khlii traditionnel aux œufs fermiers à la poêle"},
   {ar:"أومليط بالخضرة",fr:"Omelette aux légumes",price:25,
-   dar:"بيض، طماطم، فلفل وبصل مع خبز محمص",dfr:"Œufs, tomates, poivrons et oignons, pain grillé"},
+   dar:"بيض  طماطم  فلفل وبصل مع خبز محمص",dfr:"Œufs, tomates, poivrons et oignons, pain grillé"},
  ]},
  {cat:{ar:"القهوة والأتاي",fr:"Café & thé"}, items:[
   {ar:"أتاي مغربي بالنعناع",fr:"Thé marocain à la menthe",price:15,
-   dar:"أتاي أخضر بالنعناع الطازج، يقدم في براد",dfr:"Thé vert à la menthe fraîche, servi en théière"},
+   dar:"أتاي أخضر بالنعناع الطازج  يقدم في براد",dfr:"Thé vert à la menthe fraîche, servi en théière"},
   {ar:"قهوة إسبريسو",fr:"Espresso",price:14,
-   dar:"حبوب محمصة محليا، قوية ومتوازنة",dfr:"Grains torréfiés localement, intense et équilibré"},
+   dar:"حبوب محمصة محليا  قوية ومتوازنة",dfr:"Grains torréfiés localement, intense et équilibré"},
   {ar:"قهوة بالحليب",fr:"Café crème",price:18,
    dar:"إسبريسو مع حليب مبخر ورغوة خفيفة",dfr:"Espresso, lait vapeur et mousse légère"},
   {ar:"كابتشينو",fr:"Cappuccino",price:20,
@@ -206,15 +230,15 @@ const MENU = [
  {cat:{ar:"العصائر",fr:"Jus frais"}, items:[
   {ar:"عصير برتقال طازج",fr:"Jus d'orange frais",price:20,
    dar:"برتقال مغربي يعصر عند الطلب",dfr:"Oranges marocaines pressées à la commande"},
-  {ar:"عصير أفوكادو باللوز",fr:"Jus d'avocat aux amandes",price:32,tag:{ar:"مميز",fr:"Signature"},
-   dar:"أفوكادو، حليب، لوز وعسل",dfr:"Avocat, lait, amandes et miel"},
+  {ar:"عصير أفوكادو باللوز",fr:"Jus d'avocat aux amandes",price:31.5,tag:{ar:"مميز",fr:"Signature"},
+   dar:"أفوكادو  حليب  لوز وعسل",dfr:"Avocat, lait, amandes et miel"},
   {ar:"باناشي فواكه",fr:"Panaché de fruits",price:30,
    dar:"طبقات من عصائر الفواكه الموسمية",dfr:"Couches de jus de fruits de saison"},
   {ar:"عصير ليمون بالنعناع",fr:"Citronnade à la menthe",price:18,
-   dar:"منعش وخفيف، سكر حسب الرغبة",dfr:"Fraîche et légère, sucre selon votre goût"},
+   dar:"منعش وخفيف  سكر حسب الرغبة",dfr:"Fraîche et légère, sucre selon votre goût"},
  ]},
  {cat:{ar:"الحلويات",fr:"Douceurs"}, items:[
-  {ar:"كعب غزال (4 قطع)",fr:"Cornes de gazelle (x4)",price:28,
+  {ar:"كعب غزال (4 قطع)",fr:"Cornes de gazelle (x4)",price:27.5,
    dar:"عجينة رقيقة محشوة باللوز وماء الزهر",dfr:"Pâte fine farcie aux amandes et fleur d'oranger"},
   {ar:"تشيز كيك بالتوت",fr:"Cheesecake aux fruits rouges",price:30,
    dar:"كريمي وخفيف مع صلصة التوت",dfr:"Crémeux et léger, coulis de fruits rouges"},
@@ -228,7 +252,7 @@ const cart = new Map(); // key: catIndex-itemIndex -> qty
 
 const T = {
   ar:{empty:"الطلب ديالك خاوي", items:n=>n+" صنف في الطلب", total:t=>t+" درهم",
-      order:"اطلب في واتساب", add:"زيد", hello:"السلام، بغيت نطلب من مقهى الأطلس:",
+      order:"اطلب في واتساب", add:"زيد", hello:"السلام  بغيت نطلب من مقهى الأطلس:",
       totalLine:t=>"المجموع: "+t+" درهم", name:"الاسم:", table:"رقم الطاولة / العنوان:",
       emptyAlert:"زيد شي صنف من القائمة قبل ما تصيفط الطلب "},
   fr:{empty:"Votre commande est vide", items:n=>n+" article(s) dans la commande", total:t=>t+" DH",
@@ -247,7 +271,7 @@ function render(){
     cats.appendChild(a);
 
     const sec=document.createElement("section"); sec.id="cat"+ci;
-    const notes={ar:["يطهى في الطاجين الفخاري، ويقدم مع الخبز","حتى 12:00، والبيض بلدي","الأتاي يصب من علو، كما يجب","يعصر عند الطلب، بلا سكر مضاف إلا طلبتيه","من عند حلواني الحومة، كل صباح"],
+    const notes={ar:["يطهى في الطاجين الفخاري  ويقدم مع الخبز","حتى 12:00  والبيض بلدي","الأتاي يصب من علو  كما يجب","يعصر عند الطلب  بلا سكر مضاف إلا طلبتيه","من عند حلواني الحومة  كل صباح"],
                  fr:["Cuit en tajine de terre, servi avec le pain","Jusqu'à midi, œufs fermiers","Le thé est versé de haut, comme il se doit","Pressés à la commande, sans sucre sauf demande","Du pâtissier du quartier, chaque matin"]};
     sec.innerHTML = `<div class="cathead"><span class="no">${["I","II","III","IV","V"][ci]}.</span><h2>${section.cat[lang]}</h2></div><p class="catnote">${notes[lang][ci]||""}</p>`;
     const grid=document.createElement("div");
