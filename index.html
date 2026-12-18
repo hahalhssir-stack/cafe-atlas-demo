@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مقهى الأطلس — Café Atlas | قائمة QR</title>
+<meta name="description" content="قائمة رقمية لمقهى ومطعم مغربي في الرباط: أطباق مغربية، قهوة، عصائر وحلويات. اطلب عبر واتساب.">
+<style>
+  :root{
+    --paper:#f3ecdc; --paper2:#ece1c9; --ink:#29241b; --muted:#6f6450;
+    --olive:#37412b; --clay:#a24e2a; --line:#d8c9a8; --wa:#2e5e3a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);line-height:1.65;
+    font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",Georgia,serif}
+  [dir="ltr"] body, body{font-family:Georgia,"Times New Roman","Noto Naskh Arabic",serif}
+  html[dir="rtl"] body{font-family:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",Georgia,serif}
+  a{color:inherit;text-decoration:none}
+  .sheet{max-width:760px;margin:0 auto;padding:0 26px 150px;
+    border-inline:1px solid var(--line);background:var(--paper)}
+
+  /* Masthead, like a printed menu cover */
+  header{padding:44px 0 26px;text-align:center;border-bottom:3px double var(--olive)}
+  .est{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--clay);
+    font-family:Georgia,serif}
+  html[dir="rtl"] .est{letter-spacing:.08em}
+  h1{font-size:clamp(2.6rem,9vw,4rem);font-weight:700;color:var(--olive);
+    line-height:1.2;margin:10px 0 2px}
+  .latin{font-family:Georgia,serif;font-size:.95rem;letter-spacing:.42em;
+    text-transform:uppercase;color:var(--muted);text-indent:.42em}
+  .rule{width:64px;height:1px;background:var(--clay);margin:20px auto}
+  .tagline{font-style:italic;color:var(--muted);font-size:1.02rem;max-width:30em;margin:0 auto}
+  .info{margin-top:18px;font-size:.9rem;color:var(--ink);line-height:2}
+  .info span+span::before{content:"·";margin:0 10px;color:var(--clay)}
+  .langbar{margin-top:22px;font-size:.92rem}
+  .langbar button{background:none;border:none;cursor:pointer;font:inherit;
+    color:var(--muted);padding:2px 6px}
+  .langbar button.active{color:var(--olive);font-weight:700;
+    border-bottom:2px solid var(--clay)}
+  .langbar .sep{color:var(--line)}
+
+  nav.cats{position:sticky;top:0;z-index:20;background:var(--paper);
+    border-bottom:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;
+    padding:12px 2px;scrollbar-width:none;justify-content:flex-start}
+  nav.cats::-webkit-scrollbar{display:none}
+  nav.cats a{white-space:nowrap;font-size:.95rem;color:var(--muted)}
+  nav.cats a:hover{color:var(--clay)}
+
+  section{margin-top:44px;scroll-margin-top:64px}
+  .cathead{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+  .cathead .no{font-family:Georgia,serif;font-style:italic;color:var(--clay);font-size:.95rem}
+  h2{font-size:1.5rem;color:var(--olive);font-weight:700}
+  .cathead::after{content:"";flex:1;border-bottom:1px solid var(--line);transform:translateY(-4px)}
+  .catnote{font-style:italic;color:var(--muted);font-size:.92rem;margin-bottom:14px}
+
+  .dish{padding:13px 0 11px;border-bottom:1px solid #e3d5b8}
+  .dish:last-child{border-bottom:none}
+  .line1{display:flex;align-items:baseline;gap:8px}
+  .dish h3{font-size:1.12rem;font-weight:700}
+  .dots{flex:1;border-bottom:2px dotted #c4b28a;transform:translateY(-4px);min-width:24px}
+  .price{font-family:Georgia,serif;font-size:1.05rem;color:var(--olive);white-space:nowrap}
+  .price small{font-size:.78rem;color:var(--muted)}
+  .desc{color:var(--muted);font-size:.95rem;margin-top:2px;max-width:34em}
+  .tag{color:var(--clay);font-style:italic;font-size:.9rem;white-space:nowrap}
+  .addrow{display:flex;align-items:center;gap:16px;margin-top:7px}
+  .qty{display:flex;align-items:center;gap:12px}
+  .qty button{width:28px;height:28px;border:1px solid var(--olive);background:none;
+    color:var(--olive);font-size:1rem;cursor:pointer;line-height:1;font-family:Georgia,serif}
+  .qty button:active{background:var(--olive);color:var(--paper)}
+  .qty b{min-width:16px;text-align:center;font-family:Georgia,serif}
+  .addbtn{background:none;border:none;border-bottom:1px solid var(--clay);color:var(--clay);
+    font:inherit;font-size:.95rem;cursor:pointer;padding:0 0 1px}
+  .dish.incart h3{color:var(--clay)}
+
+  .chef{margin:52px 0 0;padding:22px 24px;background:var(--paper2);
+    border-inline-start:3px solid var(--clay)}
+  .chef h3{color:var(--olive);font-size:1.1rem;margin-bottom:6px}
+  .chef p{color:var(--muted);font-size:.97rem}
+  .chef .sig{margin-top:10px;font-style:italic;color:var(--ink)}
+
+  footer{margin-top:48px;padding-top:22px;border-top:3px double var(--olive);
+    text-align:center;color:var(--muted);font-size:.92rem}
+  footer .addr{color:var(--ink)}
+  footer .demo{display:inline-block;margin-top:12px;border:1px solid var(--line);
+    padding:3px 14px;font-size:.85rem}
+
+  .orderbar{position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--olive);
+    color:var(--paper);padding:14px 22px;display:flex;align-items:center;gap:18px;
+    max-width:760px;margin:0 auto}
+  .orderbar .total{flex:1}
+  .orderbar .total small{display:block;opacity:.75;font-size:.82rem}
+  .orderbar .total b{font-size:1.2rem;font-family:Georgia,serif}
+  .wabtn{background:var(--paper);color:var(--olive);border:none;cursor:pointer;
+    font:inherit;font-weight:700;padding:12px 24px;font-size:1rem}
+  .wabtn:active{opacity:.85}
+  @media (max-width:480px){ .sheet{padding:0 20px 150px;border-inline:none} }
+
+  /* paper grain + hand-drawn touches */
+  body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.36 0 0 0 0 0.2 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hand{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+  .today{margin:26px 0 0;text-align:start;transform:rotate(-.6deg)}
+  .today .lbl{color:var(--clay);font-size:.95rem}
+  .today .dishname{font-size:1.25rem;font-weight:700;color:var(--olive)}
+  .today .note2{color:var(--muted);font-style:italic;font-size:.95rem}
+  .squiggle{display:block;margin:14px auto 0}
+  .chef{transform:rotate(.35deg)}
+  .chef .sig{font-size:1.15rem;color:var(--clay)}
+  section:nth-of-type(even){margin-inline-start:14px}
+  .dateline{margin-top:14px;font-size:.88rem;color:var(--muted);font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header>
+  <div class="est" data-ar="الرباط — منذ 1998" data-fr="Rabat — depuis 1998">الرباط — منذ 1998</div>
+  <h1>مقهى الأطلس</h1>
+  <div class="latin">Café Atlas</div>
+  <div class="rule"></div>
+  <p class="tagline" data-ar="طاجين على نار هادئة، أتاي بالنعناع، وخبز يخرج من الفرن كل صباح."
+     data-fr="Tajines mijotés à feu doux, thé à la menthe, et pain du four chaque matin.">
+     طاجين على نار هادئة، أتاي بالنعناع، وخبز يخرج من الفرن كل صباح.</p>
+  <div class="info">
+    <span data-ar="زنقة سوق الغزل، المدينة القديمة" data-fr="Rue Souk El Ghezel, médina">زنقة سوق الغزل، المدينة القديمة</span><br><span data-ar="كل نهار 7:30 – 23:00" data-fr="Tous les jours 7h30 – 23h00">كل نهار 7:30 – 23:00</span><span data-ar="الجمعة: كسكس حتى 15:00" data-fr="Vendredi : couscous jusqu'à 15h">الجمعة: كسكس حتى 15:00</span>
+  </div>
+  <div class="dateline" id="dateline"></div>
+  <svg class="squiggle" width="180" height="8" viewBox="0 0 180 8" fill="none" aria-hidden="true"><path d="M2 5 C 30 1, 55 8, 88 4 S 150 2, 178 5" stroke="#a24e2a" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <div class="today">
+    <span class="lbl hand" data-ar="طبق اليوم —" data-fr="Plat du jour —">طبق اليوم —</span>
+    <span class="dishname" data-ar="طنجية لحم بالليمون المصير" data-fr="Tanjia de bœuf au citron confit">طنجية لحم بالليمون المصير</span>
+    <span class="price">70 <small data-ar="درهم" data-fr="DH">درهم</small></span>
+    <div class="note2" data-ar="طابت على الفحم من الصباح، الكمية محدودة. إلا سالات، ما كايناش الثانية."
+         data-fr="Cuite au charbon depuis ce matin, quantité limitée. Quand il n'y en a plus, il n'y en a plus.">طابت على الفحم من الصباح، الكمية محدودة. إلا سالات، ما كايناش الثانية.</div>
+  </div>
+  <div class="langbar">
+    <button id="btn-ar" class="active" onclick="setLang('ar')">الدارجة</button><span class="sep">/</span><button id="btn-fr" onclick="setLang('fr')">Français</button>
+  </div>
+</header>
+  <nav class="cats" id="cats"></nav>
+  <main id="menu"></main>
+
+  <div class="chef">
+    <h3 data-ar="كلمة الشيف" data-fr="Le mot du chef">كلمة الشيف</h3>
+    <p data-ar="كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد، واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق، راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة، وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب."
+       data-fr="Nous cuisinons chaque jour selon le marché : légumes du souk, viande du boucher du quartier. Si un plat est fini, il est fini — rien n'est stocké. Prix en dirhams, service inclus. Une allergie ? Mentionnez-la dans votre commande.">
+       كنطيبو كل نهار على حساب السوق: الخضرة من سوق الحد، واللحم من عند الجزار ديال الحومة. إلا سالا شي طبق، راه سالا — ما كنخزنوش. الأثمنة بالدرهم وتشمل الخدمة، وعندك حساسية من شي مكون؟ قولها لينا في رسالة الطلب.</p>
+    <p class="sig hand" data-ar="— الحاج عمر، صاحب المقهى" data-fr="— Haj Omar, patron du café">— الحاج عمر، صاحب المقهى</p>
+  </div>
+
+  <footer>
+    <div class="addr" data-ar="مقهى الأطلس، زنقة سوق الغزل، المدينة القديمة، الرباط" data-fr="Café Atlas, rue Souk El Ghezel, médina, Rabat">مقهى الأطلس، زنقة سوق الغزل، المدينة القديمة، الرباط</div>
+    <div data-ar="الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي" data-fr="Commandes sur WhatsApp — à emporter ou livraison dans le quartier">الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي</div>
+    <span class="demo" data-ar="صفحة تجريبية للعرض" data-fr="Page de démonstration">صفحة تجريبية للعرض</span>
+  </footer>
+</div>
+
+<div class="orderbar">
+  <div class="total">
+    <small id="cartlabel">الطلب ديالك خاوي</small>
+    <b id="carttotal">0 درهم</b>
+  </div>
+  <button class="wabtn" onclick="sendOrder()">
+    <span id="wabtnlabel">اطلب في واتساب</span>
+  </button>
+</div>
+
+<script>
+// ⚠️ بدّل هاد الرقم برقم واتساب المحل الحقيقي (بصيغة دولية بلا +)
+const WHATSAPP_NUMBER = "212600000000";
+
+const MENU = [
+ {cat:{ar:"الأطباق المغربية",fr:"Plats marocains"}, items:[
+  {ar:"طاجين لحم بالبرقوق",fr:"Tajine de bœuf aux pruneaux",price:65,tag:{ar:"الأكثر طلبا",fr:"Le plus demandé"},
+   dar:"لحم طري مطهو على نار هادئة، برقوق معسل ولوز محمر",dfr:"Bœuf mijoté, pruneaux caramélisés et amandes grillées"},
+  {ar:"طاجين دجاج بالليمون والزيتون",fr:"Tajine de poulet citron-olives",price:55,
+   dar:"دجاج بلدي، ليمون مصير وزيتون أخضر",dfr:"Poulet fermier, citron confit et olives vertes"},
+  {ar:"كسكس سبع خضاري (الجمعة)",fr:"Couscous aux sept légumes (vendredi)",price:50,tag:{ar:"يوم الجمعة",fr:"Le vendredi"},
+   dar:"سميدة رقيقة، خضرة الموسم ومرق غني",dfr:"Semoule fine, légumes de saison et bouillon parfumé"},
+  {ar:"طنجية مراكشية",fr:"Tanjia marrakchia",price:70,
+   dar:"لحم مع ليمون مصير وثوم وكمون، مطهوة ببطء",dfr:"Viande au citron confit, ail et cumin, cuisson lente"},
+  {ar:"حريرة مغربية",fr:"Harira marocaine",price:20,
+   dar:"شوربة طماطم وعدس وحمص، مع تمر وشباكية",dfr:"Soupe tomate, lentilles et pois chiches, dattes et chebakia"},
+  {ar:"بريوات بالجبن",fr:"Briouates au fromage",price:30,
+   dar:"ورقة مقرمشة محشوة بالجبن والأعشاب",dfr:"Feuille croustillante farcie au fromage et aux herbes"},
+ ]},
+ {cat:{ar:"الفطور",fr:"Petit-déjeuner"}, items:[
+  {ar:"فطور مغربي كامل",fr:"Petit-déjeuner marocain complet",price:45,tag:{ar:"قيمة ممتازة",fr:"Excellent rapport"},
+   dar:"مسمن، بغرير، بيض، جبن، عسل، زيت الزيتون وأتاي",dfr:"Msemen, baghrir, œufs, fromage, miel, huile d'olive et thé"},
+  {ar:"خليع بالبيض",fr:"Khlii aux œufs",price:40,
+   dar:"خليع تقليدي مع بيض بلدي في مقلاة",dfr:"Khlii traditionnel aux œufs fermiers à la poêle"},
+  {ar:"أومليط بالخضرة",fr:"Omelette aux légumes",price:25,
+   dar:"بيض، طماطم، فلفل وبصل مع خبز محمص",dfr:"Œufs, tomates, poivrons et oignons, pain grillé"},
+ ]},
+ {cat:{ar:"القهوة والأتاي",fr:"Café & thé"}, items:[
+  {ar:"أتاي مغربي بالنعناع",fr:"Thé marocain à la menthe",price:15,
+   dar:"أتاي أخضر بالنعناع الطازج، يقدم في براد",dfr:"Thé vert à la menthe fraîche, servi en théière"},
+  {ar:"قهوة إسبريسو",fr:"Espresso",price:14,
+   dar:"حبوب محمصة محليا، قوية ومتوازنة",dfr:"Grains torréfiés localement, intense et équilibré"},
+  {ar:"قهوة بالحليب",fr:"Café crème",price:18,
+   dar:"إسبريسو مع حليب مبخر ورغوة خفيفة",dfr:"Espresso, lait vapeur et mousse légère"},
+  {ar:"كابتشينو",fr:"Cappuccino",price:20,
+   dar:"رغوة كثيفة ورشة كاكاو",dfr:"Mousse dense et touche de cacao"},
+  {ar:"قهوة مثلجة",fr:"Café glacé",price:24,
+   dar:"إسبريسو بارد مع حليب وثلج",dfr:"Espresso froid, lait et glaçons"},
+ ]},
+ {cat:{ar:"العصائر",fr:"Jus frais"}, items:[
+  {ar:"عصير برتقال طازج",fr:"Jus d'orange frais",price:20,
+   dar:"برتقال مغربي يعصر عند الطلب",dfr:"Oranges marocaines pressées à la commande"},
+  {ar:"عصير أفوكادو باللوز",fr:"Jus d'avocat aux amandes",price:32,tag:{ar:"مميز",fr:"Signature"},
+   dar:"أفوكادو، حليب، لوز وعسل",dfr:"Avocat, lait, amandes et miel"},
+  {ar:"باناشي فواكه",fr:"Panaché de fruits",price:30,
+   dar:"طبقات من عصائر الفواكه الموسمية",dfr:"Couches de jus de fruits de saison"},
+  {ar:"عصير ليمون بالنعناع",fr:"Citronnade à la menthe",price:18,
+   dar:"منعش وخفيف، سكر حسب الرغبة",dfr:"Fraîche et légère, sucre selon votre goût"},
+ ]},
+ {cat:{ar:"الحلويات",fr:"Douceurs"}, items:[
+  {ar:"كعب غزال (4 قطع)",fr:"Cornes de gazelle (x4)",price:28,
+   dar:"عجينة رقيقة محشوة باللوز وماء الزهر",dfr:"Pâte fine farcie aux amandes et fleur d'oranger"},
+  {ar:"تشيز كيك بالتوت",fr:"Cheesecake aux fruits rouges",price:30,
+   dar:"كريمي وخفيف مع صلصة التوت",dfr:"Crémeux et léger, coulis de fruits rouges"},
+  {ar:"سلطة فواكه موسمية",fr:"Salade de fruits de saison",price:26,
+   dar:"فواكه طازجة مع عصير برتقال ونعناع",dfr:"Fruits frais, jus d'orange et menthe"},
+ ]},
+];
+
+let lang = "ar";
+const cart = new Map(); // key: catIndex-itemIndex -> qty
+
+const T = {
+  ar:{empty:"الطلب ديالك خاوي", items:n=>n+" صنف في الطلب", total:t=>t+" درهم",
+      order:"اطلب في واتساب", add:"زيد", hello:"السلام، بغيت نطلب من مقهى الأطلس:",
+      totalLine:t=>"المجموع: "+t+" درهم", name:"الاسم:", table:"رقم الطاولة / العنوان:",
+      emptyAlert:"زيد شي صنف من القائمة قبل ما تصيفط الطلب "},
+  fr:{empty:"Votre commande est vide", items:n=>n+" article(s) dans la commande", total:t=>t+" DH",
+      order:"Commander sur WhatsApp", add:"Ajouter", hello:"Bonjour, je voudrais commander au Café Atlas :",
+      totalLine:t=>"Total : "+t+" DH", name:"Nom :", table:"N° de table / adresse :",
+      emptyAlert:"Ajoutez un article du menu avant d'envoyer la commande "}
+};
+
+function render(){
+  const cats = document.getElementById("cats");
+  const menu = document.getElementById("menu");
+  cats.innerHTML = ""; menu.innerHTML = "";
+  MENU.forEach((section,ci)=>{
+    const a=document.createElement("a");
+    a.href="#cat"+ci; a.textContent=section.cat[lang];
+    cats.appendChild(a);
+
+    const sec=document.createElement("section"); sec.id="cat"+ci;
+    const notes={ar:["يطهى في الطاجين الفخاري، ويقدم مع الخبز","حتى 12:00، والبيض بلدي","الأتاي يصب من علو، كما يجب","يعصر عند الطلب، بلا سكر مضاف إلا طلبتيه","من عند حلواني الحومة، كل صباح"],
+                 fr:["Cuit en tajine de terre, servi avec le pain","Jusqu'à midi, œufs fermiers","Le thé est versé de haut, comme il se doit","Pressés à la commande, sans sucre sauf demande","Du pâtissier du quartier, chaque matin"]};
+    sec.innerHTML = `<div class="cathead"><span class="no">${["I","II","III","IV","V"][ci]}.</span><h2>${section.cat[lang]}</h2></div><p class="catnote">${notes[lang][ci]||""}</p>`;
+    const grid=document.createElement("div");
+    section.items.forEach((item,ii)=>{
+      const key=ci+"-"+ii, qty=cart.get(key)||0;
+      const d=document.createElement("div");
+      d.className = "dish" + (qty? " incart":"");
+      d.innerHTML=`
+        <div class="line1"><h3>${item[lang]}</h3><span class="dots"></span><span class="price">${item.price} <small>${lang==="ar"?"درهم":"DH"}</small></span></div>
+        <p class="desc">${lang==="ar"?item.dar:item.dfr}${item.tag?` <span class="tag">(${item.tag[lang]})</span>`:""}</p>
+        <div class="addrow">
+          ${qty?`<div class="qty">
+            <button aria-label="-" onclick="changeQty('${key}',-1)">−</button>
+            <b>${qty}</b>
+            <button aria-label="+" onclick="changeQty('${key}',1)">+</button>
+          </div>`:""}
+          <button class="addbtn" onclick="changeQty('${key}',1)">${qty? (lang==="ar"?"زيد واحد آخر":"En ajouter un") : T[lang].add}</button>
+        </div>`;
+      grid.appendChild(d);
+    });
+    sec.appendChild(grid); menu.appendChild(sec);
+  });
+  updateBar();
+}
+
+function changeQty(key,delta){
+  const q=Math.max(0,(cart.get(key)||0)+delta);
+  if(q===0) cart.delete(key); else cart.set(key,q);
+  render();
+}
+
+function cartTotals(){
+  let count=0,total=0;
+  cart.forEach((qty,key)=>{
+    const [ci,ii]=key.split("-").map(Number);
+    count+=qty; total+=qty*MENU[ci].items[ii].price;
+  });
+  return {count,total};
+}
+
+function updateBar(){
+  const {count,total}=cartTotals();
+  document.getElementById("cartlabel").textContent = count? T[lang].items(count) : T[lang].empty;
+  document.getElementById("carttotal").textContent = T[lang].total(total);
+  document.getElementById("wabtnlabel").textContent = T[lang].order;
+}
+
+function sendOrder(){
+  const {count,total}=cartTotals();
+  if(!count){ alert(T[lang].emptyAlert); return; }
+  let lines=[T[lang].hello,""];
+  cart.forEach((qty,key)=>{
+    const [ci,ii]=key.split("-").map(Number);
+    const item=MENU[ci].items[ii];
+    lines.push(`• ${qty} × ${item[lang]} — ${qty*item.price} ${lang==="ar"?"درهم":"DH"}`);
+  });
+  lines.push("", T[lang].totalLine(total), "", T[lang].name, T[lang].table);
+  const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
+  window.open(url,"_blank");
+}
+
+function setLang(l){
+  lang=l;
+  document.documentElement.lang = l==="ar" ? "ar" : "fr";
+  document.documentElement.dir  = l==="ar" ? "rtl" : "ltr";
+  document.getElementById("btn-ar").classList.toggle("active",l==="ar");
+  document.getElementById("btn-fr").classList.toggle("active",l==="fr");
+  document.querySelectorAll("[data-ar]").forEach(el=>{ el.textContent = el.dataset[l]; });
+  render();
+}
+
+function dateline(){
+  const d=new Date();
+  const fmt = lang==="ar" ? "ar-MA" : "fr-FR";
+  document.getElementById("dateline").textContent =
+    d.toLocaleDateString(fmt,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+const _setLang=setLang;
+setLang=function(l){ _setLang(l); dateline(); };
+dateline();
+render();
+</script>
+</body>
+</html>
