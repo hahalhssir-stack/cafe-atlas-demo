@@ -55,7 +55,9 @@
   .cathead::after{content:"";flex:1;border-bottom:1px solid var(--line);transform:translateY(-4px)}
   .catnote{font-style:italic;color:var(--muted);font-size:.92rem;margin-bottom:14px}
 
-  .dish{padding:13px 0 11px;border-bottom:1px solid #e3d5b8}
+  .dish{padding:13px 0 11px;border-bottom:1px solid #e3d5b8;display:grid;grid-template-columns:76px 1fr;gap:15px;align-items:start}
+  .dishimg{width:76px;height:76px;object-fit:cover;border:3px solid #fffdf4;box-shadow:2px 2px 0 #d8c9a8;transform:rotate(-1deg)}
+  .dish:nth-child(even) .dishimg{transform:rotate(1.1deg)}
   .dish:last-child{border-bottom:none}
   .line1{display:flex;align-items:baseline;gap:8px}
   .dish h3{font-size:1.12rem;font-weight:700}
@@ -174,6 +176,7 @@
   <footer>
     <div class="addr" data-ar="مقهى الأطلس  زنقة سوق الغزل  المدينة القديمة  الرباط" data-fr="Café Atlas, rue Souk El Ghezel, médina, Rabat">مقهى الأطلس  زنقة سوق الغزل  المدينة القديمة  الرباط</div>
     <div data-ar="الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي" data-fr="Commandes sur WhatsApp — à emporter ou livraison dans le quartier">الطلبات عبر واتساب — الاستلام من المقهى أو التوصيل في الحي</div>
+    <div class="credit" style="text-align:center"><a href="photos/CREDITS.md">Dish photos Wikimedia Commons credits</a></div>
     <span class="demo" data-ar="صفحة تجريبية للعرض" data-fr="Page de démonstration">صفحة تجريبية للعرض</span>
   </footer>
 </div>
@@ -194,55 +197,55 @@ const WHATSAPP_NUMBER = "212600000000";
 
 const MENU = [
  {cat:{ar:"الأطباق المغربية",fr:"Plats marocains"}, items:[
-  {ar:"طاجين لحم بالبرقوق",fr:"Tajine de bœuf aux pruneaux",price:64.5,tag:{ar:"الأكثر طلبا",fr:"Le plus demandé"},
+  {ar:"طاجين لحم بالبرقوق",fr:"Tajine de bœuf aux pruneaux",price:64.5,img:"photos/items/beef-tajine.jpg",tag:{ar:"الأكثر طلبا",fr:"Le plus demandé"},
    dar:"لحم طري مطهو على نار هادئة  برقوق معسل ولوز محمر",dfr:"Bœuf mijoté, pruneaux caramélisés et amandes grillées"},
-  {ar:"طاجين دجاج بالليمون والزيتون",fr:"Tajine de poulet citron-olives",price:54,
+  {ar:"طاجين دجاج بالليمون والزيتون",fr:"Tajine de poulet citron-olives",price:54,img:"photos/items/chicken-tajine.jpg",
    dar:"دجاج بلدي  ليمون مصير وزيتون أخضر",dfr:"Poulet fermier, citron confit et olives vertes"},
-  {ar:"كسكس سبع خضاري (الجمعة)",fr:"Couscous aux sept légumes (vendredi)",price:50,tag:{ar:"يوم الجمعة",fr:"Le vendredi"},
+  {ar:"كسكس سبع خضاري (الجمعة)",fr:"Couscous aux sept légumes (vendredi)",price:50,img:"photos/items/couscous.jpg",tag:{ar:"يوم الجمعة",fr:"Le vendredi"},
    dar:"سميدة رقيقة  خضرة الموسم ومرق غني",dfr:"Semoule fine, légumes de saison et bouillon parfumé"},
-  {ar:"طنجية مراكشية",fr:"Tanjia marrakchia",price:70,
+  {ar:"طنجية مراكشية",fr:"Tanjia marrakchia",price:70,img:"photos/items/tanjia.jpg",
    dar:"لحم مع ليمون مصير وثوم وكمون  مطهوة ببطء",dfr:"Viande au citron confit, ail et cumin, cuisson lente"},
-  {ar:"حريرة مغربية",fr:"Harira marocaine",price:20,
+  {ar:"حريرة مغربية",fr:"Harira marocaine",price:20,img:"photos/items/harira.jpg",
    dar:"شوربة طماطم وعدس وحمص  مع تمر وشباكية",dfr:"Soupe tomate, lentilles et pois chiches, dattes et chebakia"},
-  {ar:"بريوات بالجبن",fr:"Briouates au fromage",price:30,
+  {ar:"بريوات بالجبن",fr:"Briouates au fromage",price:30,img:"photos/items/briouates.jpg",
    dar:"ورقة مقرمشة محشوة بالجبن والأعشاب",dfr:"Feuille croustillante farcie au fromage et aux herbes"},
  ]},
  {cat:{ar:"الفطور",fr:"Petit-déjeuner"}, items:[
-  {ar:"فطور مغربي كامل",fr:"Petit-déjeuner marocain complet",price:44.5,tag:{ar:"قيمة ممتازة",fr:"Excellent rapport"},
+  {ar:"فطور مغربي كامل",fr:"Petit-déjeuner marocain complet",price:44.5,img:"photos/items/breakfast.jpg",tag:{ar:"قيمة ممتازة",fr:"Excellent rapport"},
    dar:"مسمن  بغرير  بيض  جبن  عسل  زيت الزيتون وأتاي",dfr:"Msemen, baghrir, œufs, fromage, miel, huile d'olive et thé"},
-  {ar:"خليع بالبيض",fr:"Khlii aux œufs",price:40,
+  {ar:"خليع بالبيض",fr:"Khlii aux œufs",price:40,img:"photos/items/khlii.jpg",
    dar:"خليع تقليدي مع بيض بلدي في مقلاة",dfr:"Khlii traditionnel aux œufs fermiers à la poêle"},
-  {ar:"أومليط بالخضرة",fr:"Omelette aux légumes",price:25,
+  {ar:"أومليط بالخضرة",fr:"Omelette aux légumes",price:25,img:"photos/items/omelette.jpg",
    dar:"بيض  طماطم  فلفل وبصل مع خبز محمص",dfr:"Œufs, tomates, poivrons et oignons, pain grillé"},
  ]},
  {cat:{ar:"القهوة والأتاي",fr:"Café & thé"}, items:[
-  {ar:"أتاي مغربي بالنعناع",fr:"Thé marocain à la menthe",price:15,
+  {ar:"أتاي مغربي بالنعناع",fr:"Thé marocain à la menthe",price:15,img:"photos/items/tea.jpg",
    dar:"أتاي أخضر بالنعناع الطازج  يقدم في براد",dfr:"Thé vert à la menthe fraîche, servi en théière"},
-  {ar:"قهوة إسبريسو",fr:"Espresso",price:14,
+  {ar:"قهوة إسبريسو",fr:"Espresso",price:14,img:"photos/items/espresso.jpg",
    dar:"حبوب محمصة محليا  قوية ومتوازنة",dfr:"Grains torréfiés localement, intense et équilibré"},
-  {ar:"قهوة بالحليب",fr:"Café crème",price:18,
+  {ar:"قهوة بالحليب",fr:"Café crème",price:18,img:"photos/items/cafe-creme.jpg",
    dar:"إسبريسو مع حليب مبخر ورغوة خفيفة",dfr:"Espresso, lait vapeur et mousse légère"},
-  {ar:"كابتشينو",fr:"Cappuccino",price:20,
+  {ar:"كابتشينو",fr:"Cappuccino",price:20,img:"photos/items/cappuccino.jpg",
    dar:"رغوة كثيفة ورشة كاكاو",dfr:"Mousse dense et touche de cacao"},
-  {ar:"قهوة مثلجة",fr:"Café glacé",price:24,
+  {ar:"قهوة مثلجة",fr:"Café glacé",price:24,img:"photos/items/iced-coffee.jpg",
    dar:"إسبريسو بارد مع حليب وثلج",dfr:"Espresso froid, lait et glaçons"},
  ]},
  {cat:{ar:"العصائر",fr:"Jus frais"}, items:[
-  {ar:"عصير برتقال طازج",fr:"Jus d'orange frais",price:20,
+  {ar:"عصير برتقال طازج",fr:"Jus d'orange frais",price:20,img:"photos/items/orange-juice.jpg",
    dar:"برتقال مغربي يعصر عند الطلب",dfr:"Oranges marocaines pressées à la commande"},
-  {ar:"عصير أفوكادو باللوز",fr:"Jus d'avocat aux amandes",price:31.5,tag:{ar:"مميز",fr:"Signature"},
+  {ar:"عصير أفوكادو باللوز",fr:"Jus d'avocat aux amandes",price:31.5,img:"photos/items/avocado-juice.jpg",tag:{ar:"مميز",fr:"Signature"},
    dar:"أفوكادو  حليب  لوز وعسل",dfr:"Avocat, lait, amandes et miel"},
-  {ar:"باناشي فواكه",fr:"Panaché de fruits",price:30,
+  {ar:"باناشي فواكه",fr:"Panaché de fruits",price:30,img:"photos/items/panache.jpg",
    dar:"طبقات من عصائر الفواكه الموسمية",dfr:"Couches de jus de fruits de saison"},
-  {ar:"عصير ليمون بالنعناع",fr:"Citronnade à la menthe",price:18,
+  {ar:"عصير ليمون بالنعناع",fr:"Citronnade à la menthe",price:18,img:"photos/items/lemonade.jpg",
    dar:"منعش وخفيف  سكر حسب الرغبة",dfr:"Fraîche et légère, sucre selon votre goût"},
  ]},
  {cat:{ar:"الحلويات",fr:"Douceurs"}, items:[
-  {ar:"كعب غزال (4 قطع)",fr:"Cornes de gazelle (x4)",price:27.5,
+  {ar:"كعب غزال (4 قطع)",fr:"Cornes de gazelle (x4)",price:27.5,img:"photos/items/gazelle.jpg",
    dar:"عجينة رقيقة محشوة باللوز وماء الزهر",dfr:"Pâte fine farcie aux amandes et fleur d'oranger"},
-  {ar:"تشيز كيك بالتوت",fr:"Cheesecake aux fruits rouges",price:30,
+  {ar:"تشيز كيك بالتوت",fr:"Cheesecake aux fruits rouges",price:30,img:"photos/items/cheesecake.jpg",
    dar:"كريمي وخفيف مع صلصة التوت",dfr:"Crémeux et léger, coulis de fruits rouges"},
-  {ar:"سلطة فواكه موسمية",fr:"Salade de fruits de saison",price:26,
+  {ar:"سلطة فواكه موسمية",fr:"Salade de fruits de saison",price:26,img:"photos/items/fruit-salad.jpg",
    dar:"فواكه طازجة مع عصير برتقال ونعناع",dfr:"Fruits frais, jus d'orange et menthe"},
  ]},
 ];
@@ -280,7 +283,8 @@ function render(){
       const d=document.createElement("div");
       d.className = "dish" + (qty? " incart":"");
       d.innerHTML=`
-        <div class="line1"><h3>${item[lang]}</h3><span class="dots"></span><span class="price">${item.price} <small>${lang==="ar"?"درهم":"DH"}</small></span></div>
+        <img class="dishimg" src="${item.img}" alt="${item[lang]}" width="76" height="76" loading="lazy" decoding="async">
+        <div class="dishbody"><div class="line1"><h3>${item[lang]}</h3><span class="dots"></span><span class="price">${item.price} <small>${lang==="ar"?"درهم":"DH"}</small></span></div>
         <p class="desc">${lang==="ar"?item.dar:item.dfr}${item.tag?` <span class="tag">(${item.tag[lang]})</span>`:""}</p>
         <div class="addrow">
           ${qty?`<div class="qty">
@@ -289,7 +293,7 @@ function render(){
             <button aria-label="+" onclick="changeQty('${key}',1)">+</button>
           </div>`:""}
           <button class="addbtn" onclick="changeQty('${key}',1)">${qty? (lang==="ar"?"زيد واحد آخر":"En ajouter un") : T[lang].add}</button>
-        </div>`;
+        </div></div>`;
       grid.appendChild(d);
     });
     sec.appendChild(grid); menu.appendChild(sec);
