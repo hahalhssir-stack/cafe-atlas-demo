@@ -17,7 +17,7 @@ body{background:#e9e2d6;color:#26211c}
 .actions{display:flex;gap:8px;padding:0 16px 16px}
 .btn{flex:1;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
 .follow{background:#26211c;color:#fffaf2}.wa{background:#2f7d4f;color:#fff}
-.highlights{display:flex;gap:18px;padding:2px 16px 16px;overflow-x:auto}
+.searchbar{padding:0 16px 14px}.searchbar input{width:100%;padding:12px 14px;border:1px solid #d8c9ae;border-radius:12px;background:#fff;font-size:15px;color:#26211c}.searchbar input:focus{outline:2px solid #b4552d;border-color:transparent}.empty{grid-column:1/-1;text-align:center;padding:36px 16px;color:#7a6f61;line-height:1.7}.highlights{display:flex;gap:18px;padding:2px 16px 16px;overflow-x:auto}
 .hl{text-align:center;font-size:12px;flex:none;background:none;border:0;cursor:pointer;color:inherit;padding:0;-webkit-tap-highlight-color:transparent}
 .hl .ring{width:62px;height:62px;border-radius:50%;border:2px solid #d8c9ae;padding:3px;margin-bottom:5px;transition:border-color .15s,transform .15s}
 .hl.active{font-weight:800;color:#b4552d}
@@ -45,14 +45,21 @@ footer{padding:18px 16px 30px;text-align:center;color:#7a6f61;font-size:12px;lin
 </style></head><body><div class="phone">
 <div class="top"><div class="brand">qr<span>sahla</span>.shop</div><div class="icons"><span>＋</span><span>♡</span><span>✉</span></div></div>
 <div class="profile"><div class="avatar"><img src="photos/coffee.jpg"></div>
-<div class="stats"><div><b>21</b><small>منتج</small></div><div><b>4.9</b><small>تقييم</small></div><div><b>24h</b><small>توصيل</small></div></div></div>
-<div class="bio"><b>مقهى ومطعم — كتالوج اليوم</b><br>فطور وطواجن وقهوة مختصة<br><span class="muted">اطلب من الصورة مباشرة في واتساب · الدفع عند الاستلام</span></div>
-<div class="actions"><a class="btn follow" href="#">متابعة المحل</a><a class="btn wa" href="https://wa.me/">اطلب في واتساب</a></div>
+<div class="stats"><div><b id="statCount">52</b><small>منتج</small></div><div><b>11</b><small>فئة</small></div><div><b>عينة</b><small>للتجربة</small></div></div></div>
+<div class="bio"><b>مقهى ومطعم — كتالوج اليوم</b><br>أضخم قائمة: فطور وطواجن ومشويات وبيتزا وباستا وعصائر وحلويات وكلشي<br><span class="muted">هادي عينة للعرض · الأثمنة نموذجية ماشي أثمنة محل حقيقي</span></div>
+
+<div class="searchbar"><input id="search" type="search" placeholder="قلب على منتج ولا فئة… مثلا طاجين، قهوة، بيتزا" aria-label="بحث في المنتجات"></div>
 <div class="highlights" role="group" aria-label="فئات المنتجات">
-<button type="button" class="hl active" data-cat="all" aria-pressed="true"><div class="ring"><img src="photos/coffee.jpg" alt=""></div>الكل</button>
+<button type="button" class="hl active" data-cat="all" aria-pressed="true"><div class="ring"><img src="photos/items/cappuccino.jpg" alt=""></div>الكل</button>
 <button type="button" class="hl" data-cat="breakfast" aria-pressed="false"><div class="ring"><img src="photos/items/breakfast.jpg" alt=""></div>فطور</button>
 <button type="button" class="hl" data-cat="tajine" aria-pressed="false"><div class="ring"><img src="photos/items/beef-tajine.jpg" alt=""></div>طواجن</button>
-<button type="button" class="hl" data-cat="coffee" aria-pressed="false"><div class="ring"><img src="photos/items/cappuccino.jpg" alt=""></div>قهوة</button>
+<button type="button" class="hl" data-cat="soup" aria-pressed="false"><div class="ring"><img src="photos/items/harira.jpg" alt=""></div>شوربات</button>
+<button type="button" class="hl" data-cat="grill" aria-pressed="false"><div class="ring"><img src="photos/items/kefta.jpg" alt=""></div>مشويات</button>
+<button type="button" class="hl" data-cat="seafood" aria-pressed="false"><div class="ring"><img src="photos/items/sardines.jpg" alt=""></div>بحريات</button>
+<button type="button" class="hl" data-cat="pizza" aria-pressed="false"><div class="ring"><img src="photos/items/pizza-veg.jpg" alt=""></div>بيتزا</button>
+<button type="button" class="hl" data-cat="pasta" aria-pressed="false"><div class="ring"><img src="photos/items/pasta-bolo.jpg" alt=""></div>باستا</button>
+<button type="button" class="hl" data-cat="salad" aria-pressed="false"><div class="ring"><img src="photos/items/moroccan-salad.jpg" alt=""></div>سلطات</button>
+<button type="button" class="hl" data-cat="coffee" aria-pressed="false"><div class="ring"><img src="photos/items/cappuccino.jpg" alt=""></div>قهوة وأتاي</button>
 <button type="button" class="hl" data-cat="juice" aria-pressed="false"><div class="ring"><img src="photos/items/orange-juice.jpg" alt=""></div>عصائر</button>
 <button type="button" class="hl" data-cat="sweets" aria-pressed="false"><div class="ring"><img src="photos/items/cheesecake.jpg" alt=""></div>حلويات</button>
 </div>
@@ -60,27 +67,26 @@ footer{padding:18px 16px 30px;text-align:center;color:#7a6f61;font-size:12px;lin
 <div class="tabs"><div class="on">▦</div><div>▶</div><div>♡</div></div>
 <div class="grid" id="grid"></div>
 <div class="featured"><h2>الأكثر طلبا اليوم</h2><div class="card"><img src="photos/tajine.jpg">
-<div class="row"><div><b>طاجين لحم بالبرقوق</b><div class="p">65 درهم</div></div><a class="order" href="https://wa.me/">اطلب دابا</a></div></div></div>
-<footer>الأسعار نموذجية للعرض · الصور حقيقية مرخصة<br>كتالوج QR Sahla</footer>
+<div class="row"><div><b>طاجين لحم بالبرقوق</b><div class="p">65 درهم</div></div><span class="order">عينة</span></div></div></div>
+<footer>هادي عينة للعرض والأثمنة نموذجية · الصور حقيقية مرخصة ومصادرها في photos/CREDITS.md<br>كتالوج QR Sahla</footer>
 </div>
 <script>
-const items=[["فطور بلدي","breakfast",45,"breakfast"],["طاجين دجاج","chicken-tajine",55,"tajine"],["كسكس","couscous",50,"tajine"],["كابتشينو","cappuccino",22,"coffee"],["عصير برتقال","orange-juice",25,"juice"],["تشيز كيك","cheesecake",30,"sweets"],["حريرة","harira",20,"breakfast"],["طنجية","tanjia",70,"tajine"],["قهوة مثلجة","iced-coffee",28,"coffee"],["بريوات","briouates",35,"sweets"],["عصير أفوكادو","avocado-juice",35,"juice"],["كعب غزال","gazelle",40,"sweets"]];
-const grid=document.getElementById('grid');
-const catTitle=document.getElementById('catTitle');
-const catCount=document.getElementById('catCount');
-function render(cat,label){
-  const shown=cat==='all'?items:items.filter(i=>i[3]===cat);
-  grid.innerHTML=shown.map(([n,f,p])=>`<div class="cell"><img src="photos/items/${f}.jpg" alt="${n}"><div class="name">${n}</div><div class="price">${p} درهم</div></div>`).join('');
-  catTitle.textContent=label;
+const items=[["فطور بلدي", "breakfast", "breakfast", 45], ["طاجين دجاج", "chicken-tajine", "tajine", 55], ["كسكس", "couscous", "tajine", 50], ["طاجين لحم", "beef-tajine", "tajine", 65], ["طنجية", "tanjia", "tajine", 70], ["حريرة", "harira", "soup", 20], ["خليع بالبيض", "khlii", "breakfast", 35], ["أومليط", "omelette", "breakfast", 25], ["إسبريسو", "espresso", "coffee", 14], ["كابتشينو كلاسيك", "cappuccino", "coffee", 22], ["قهوة بالحليب كلاسيك", "cafe-creme", "coffee", 18], ["قهوة مثلجة كلاسيك", "iced-coffee", "coffee", 28], ["أتاي", "tea", "coffee", 12], ["عصير برتقال كلاسيك", "orange-juice", "juice", 25], ["عصير أفوكادو", "avocado-juice", "juice", 35], ["باناشي كلاسيك", "panache", "juice", 35], ["ليموناضة", "lemonade", "juice", 20], ["تشيز كيك كلاسيك", "cheesecake", "sweets", 30], ["بريوات", "briouates", "sweets", 35], ["كعب غزال", "gazelle", "sweets", 40], ["سلطة فواكه", "fruit-salad", "sweets", 30], ["بغرير", "baghrir", "breakfast", 15], ["حرشة", "harcha", "breakfast", 12], ["فطور بلدي كامل", "breakfast-full", "breakfast", 45], ["طاجين خضرة", "veg-tajine", "tajine", 40], ["كسكس سبع خضاري", "couscous7", "tajine", 50], ["رفيسة", "rfissa", "tajine", 55], ["بسطيلة دجاج", "pastilla", "tajine", 60], ["بيصارة", "bissara", "soup", 15], ["كفتة مشوية", "kefta", "grill", 55], ["دجاج مشوي", "grill-chicken", "grill", 60], ["سردين مشوي", "sardines", "seafood", 40], ["طاجين سمك", "fish-tajine", "seafood", 65], ["بيتزا خضرة", "pizza-veg", "pizza", 50], ["بيتزا لحم", "pizza-meat", "pizza", 65], ["باستا بولونيز", "pasta-bolo", "pasta", 55], ["باستا دجاج بالكريمة", "pasta-cream", "pasta", 60], ["سلطة مغربية", "moroccan-salad", "salad", 25], ["زعلوك", "zaalouk", "salad", 20], ["كابتشينو", "cappuccino2", "coffee", 22], ["قهوة بالحليب", "cafe-creme2", "coffee", 18], ["قهوة مثلجة", "iced-coffee2", "coffee", 28], ["أتاي بالنعناع", "mint-tea", "coffee", 12], ["شوكولاتة ساخنة", "hot-choc", "coffee", 25], ["عصير برتقال", "orange2", "juice", 25], ["باناشي", "panache2", "juice", 35], ["عصير مانغو", "mango-juice", "juice", 30], ["تشيز كيك", "cheesecake2", "sweets", 30], ["بريوات باللوز", "briouates2", "sweets", 35], ["شباكية", "chebakia", "sweets", 25], ["تيراميسو", "tiramisu", "sweets", 35], ["بانكيك", "pancakes", "sweets", 30]];
+const catLabels={"all": "الكل", "breakfast": "فطور", "tajine": "طواجن", "soup": "شوربات", "grill": "مشويات", "seafood": "بحريات", "pizza": "بيتزا", "pasta": "باستا", "salad": "سلطات", "coffee": "قهوة وأتاي", "juice": "عصائر", "sweets": "حلويات"};
+const grid=document.getElementById('grid'),catTitle=document.getElementById('catTitle'),catCount=document.getElementById('catCount'),search=document.getElementById('search');
+let activeCat='all';
+const norm=s=>s.toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ٟ]/g,'').trim();
+function render(){
+  const q=norm(search.value);
+  let shown=items.filter(i=>(activeCat==='all'||i[2]===activeCat)&&(!q||norm(i[0]).includes(q)||norm(catLabels[i[2]]||'').includes(q)));
+  grid.innerHTML=shown.length?shown.map(([n,f,c,p])=>`<div class="cell"><img loading="lazy" src="photos/items/${f}.jpg" alt="${n}"><div class="name">${n}</div><div class="price">${p} درهم</div></div>`).join(''):'<div class="empty">ما لقينا حتى منتج بهاد الاسم<br>جرب كلمة أخرى ولا بدل الفئة</div>';
+  catTitle.textContent=q?('نتائج البحث: '+search.value.trim()):(activeCat==='all'?'كل المنتجات':catLabels[activeCat]);
   catCount.textContent=shown.length+' منتج';
 }
-document.querySelectorAll('.hl[data-cat]').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    document.querySelectorAll('.hl[data-cat]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
-    btn.classList.add('active');
-    btn.setAttribute('aria-pressed','true');
-    render(btn.dataset.cat,btn.dataset.cat==='all'?'كل المنتجات':btn.textContent.trim());
-  });
-});
-render('all','كل المنتجات');
+document.querySelectorAll('.hl[data-cat]').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.hl[data-cat]').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-pressed','false');});
+  btn.classList.add('active');btn.setAttribute('aria-pressed','true');activeCat=btn.dataset.cat;render();
+}));
+search.addEventListener('input',render);
+render();
 </script></body></html>
